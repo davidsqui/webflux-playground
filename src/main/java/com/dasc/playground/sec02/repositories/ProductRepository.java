@@ -1,0 +1,14 @@
+package com.dasc.playground.sec02.repositories;
+
+import com.dasc.playground.sec02.entities.Product;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.reactive.ReactiveCrudRepository;
+import reactor.core.publisher.Flux;
+
+public interface ProductRepository extends ReactiveCrudRepository<Product, Integer> {
+
+  Flux<Product> findByPriceBetween(Integer min, Integer max);
+
+  Flux<Product> findBy(Pageable pageable);
+
+}
